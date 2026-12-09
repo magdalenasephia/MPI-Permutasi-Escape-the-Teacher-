@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Escape the Teacher! – Permutasi</title>
+<meta name="claude:search" content="Game edukasi matematika bertema Escape the Teacher untuk belajar permutasi. Siswa kabur dari guru matematika sambil menjawab 15 soal dari mudah sampai sulit. Tampilan lucu berwarna ungu dan pink.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--card:#fff;--ink:#3b2a5a;--soft:#f3ecff;--ok:#2e9e5b;--bad:#e0425a;--pri:#7c4dff;--pri2:#ff6fb1}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--card:#2a2146;--ink:#f1eaff;--soft:#3a2f5e}}
+:root[data-theme="dark"]{--card:#2a2146;--ink:#f1eaff;--soft:#3a2f5e}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;min-height:100vh;font-family:'Baloo 2',system-ui,sans-serif;color:var(--ink);background:linear-gradient(160deg,#7c4dff,#ff6fb1 60%,#ffc46b);background-attachment:fixed;padding:14px}
+.wrap{max-width:720px;margin:0 auto}
+.card{background:var(--card);border-radius:24px;padding:18px;box-shadow:0 8px 0 rgba(0,0,0,.15)}
+.pg{display:none}.pg.on{display:block}
+h1{font-size:2.4rem;line-height:1;margin:6px 0;text-align:center;color:var(--pri)}
+h2{margin:0 0 8px;color:var(--pri)}h3{margin:12px 0 4px}
+.c{text-align:center}
+.tag{display:inline-block;background:var(--pri2);color:#fff;border-radius:99px;padding:2px 14px;font-weight:700}
+.box{background:var(--soft);border-radius:16px;padding:10px 14px;margin:8px 0}
+.f{font-size:1.15rem;font-weight:800;text-align:center}
+button{font:inherit;font-weight:700;border:0;border-radius:99px;padding:9px 20px;background:var(--pri);color:#fff;box-shadow:0 4px 0 rgba(0,0,0,.2);cursor:pointer}
+button:active{transform:translateY(2px)}
+button.alt{background:var(--pri2)}
+.nav{display:flex;justify-content:space-between;align-items:center;margin-top:12px;color:#fff;font-weight:700}
+.stage{background:linear-gradient(#bfe6ff,#e9f7ff 70%);border-radius:18px;overflow:hidden;border:3px solid var(--soft)}
+.stage svg{display:block;width:100%;height:auto}
+.tg{transition:transform .8s cubic-bezier(.3,1.4,.5,1)}
+@keyframes bob{50%{transform:translateY(-6px)}}
+.bob{animation:bob .45s infinite}.stop .bob{animation:none}
+.top{display:flex;justify-content:space-between;font-weight:800;margin-bottom:6px}
+.lv{font-weight:700;color:var(--pri2)}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}
+.opts button{background:var(--soft);color:var(--ink);box-shadow:0 3px 0 rgba(0,0,0,.12);border-radius:16px}
+.opts button.ok{background:var(--ok);color:#fff}.opts button.no{background:var(--bad);color:#fff}
+#fb{min-height:44px;font-weight:600}
+ul{margin:4px 0;padding-left:20px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<section class="pg on card c">
+  <span class="tag">Matematika • Permutasi</span>
+  <h1>Escape the Teacher!</h1>
+  <div id="s0"></div>
+  <p style="font-size:1.3rem;font-weight:800;margin:6px 0 0">Sephia Ratri Magdalena</p>
+  <p style="margin:0">Kelas 12.7</p>
+</section>
+
+<section class="pg card">
+  <h2>🎯 Tujuan Pembelajaran</h2>
+  <ul>
+    <li>Memahami konsep permutasi (susunan berurutan).</li>
+    <li>Menghitung permutasi dengan faktorial dan rumus P(n,r).</li>
+    <li>Menyelesaikan permutasi unsur yang sama dan permutasi siklis.</li>
+    <li>Menerapkan permutasi pada soal cerita sehari-hari.</li>
+  </ul>
+  <h2>🏃 Misi Kamu</h2>
+  <div class="box">Pak/Bu Guru Matematika marah besar dan mengejarmu dari belakang! Jawab <b>15 soal permutasi</b> dengan benar untuk terus berlari.<br><br>
+  ❌ Setiap jawaban salah = guru makin dekat.<br>
+  💀 3 jawaban salah = kamu tertangkap, <b>game over</b>!<br>
+  🏁 Selesaikan semua soal untuk kabur sepenuhnya.</div>
+</section>
+
+<section class="pg card">
+  <h2>📘 Materi Permutasi</h2>
+  <div class="box"><b>Permutasi</b> adalah banyak cara menyusun unsur-unsur dengan <b>memperhatikan urutan</b> (AB berbeda dengan BA).</div>
+  <h3>Faktorial</h3>
+  <div class="f">n! = n × (n−1) × … × 2 × 1</div>
+  <p style="margin:2px 0">Contoh: 4! = 4×3×2×1 = 24 dan 0! = 1</p>
+  <h3>Permutasi r dari n unsur</h3>
+  <div class="f">P(n,r) = n! / (n−r)!</div>
+  <h3>Permutasi dengan unsur yang sama</h3>
+  <div class="f">P = n! / (k₁! × k₂! × …)</div>
+  <h3>Permutasi siklis (melingkar)</h3>
+  <div class="f">P = (n−1)!</div>
+  <h3>✏️ Contoh</h3>
+  <div class="box"><b>1.</b> Ada 5 siswa, dipilih ketua, wakil, dan sekretaris.<br>P(5,3) = 5!/2! = 5×4×3 = <b>60 cara</b>.</div>
+  <div class="box"><b>2.</b> Susunan huruf kata "MAMA" (M dan A masing-masing 2).<br>4!/(2!×2!) = 24/4 = <b>6 cara</b>.</div>
+  <div class="box"><b>3.</b> 4 orang duduk melingkar.<br>(4−1)! = 3! = <b>6 cara</b>.</div>
+</section>
+
+<section class="pg card">
+  <div class="top"><span id="hud">Soal 1/15</span><span id="hp">❤️❤️❤️</span></div>
+  <div class="stage" id="gs"></div>
+  <div style="margin-top:10px"><span class="lv" id="lv"></span>
+  <div id="q" style="font-size:1.15rem;font-weight:700"></div></div>
+  <div class="opts" id="opts"></div>
+  <div id="fb"></div>
+  <div class="c"><button id="nx" style="display:none">Lanjut ▶</button></div>
+</section>
+
+<div class="nav"><button id="pv" class="alt">◀ Kembali</button><span id="pn">1/4</span><button id="nt" class="alt">Lanjut ▶</button></div>
+</div>
+
+<script>
+const stage=(c)=>`<svg viewBox="0 0 420 190" class="${c}">
+<rect y="165" width="420" height="25" fill="#8fd16f"/><rect y="165" width="420" height="4" fill="#6bb84f"/>
+<g class="tg" style="transform:translateX(0px)"><g class="bob">
+<rect x="38" y="148" width="14" height="20" rx="5" fill="#4a3a6b"/><rect x="66" y="148" width="14" height="20" rx="5" fill="#4a3a6b"/>
+<ellipse cx="45" cy="168" rx="13" ry="6" fill="#222"/><ellipse cx="73" cy="168" rx="13" ry="6" fill="#222"/>
+<rect x="30" y="84" width="58" height="68" rx="16" fill="#b5365a"/>
+<path d="M59 88l-8 22 8 6 8-6z" fill="#fff"/>
+<line x1="86" y1="102" x2="128" y2="96" stroke="#f2c6a0" stroke-width="12" stroke-linecap="round"/><circle cx="132" cy="95" r="8" fill="#f2c6a0"/>
+<circle cx="59" cy="54" r="30" fill="#f2c6a0"/>
+<path d="M28 50c0-30 62-30 62 0c-10-12-50-12-62 0z" fill="#5b3a29"/><circle cx="59" cy="18" r="9" fill="#5b3a29"/>
+<circle cx="47" cy="56" r="8" fill="none" stroke="#333" stroke-width="2"/><circle cx="71" cy="56" r="8" fill="none" stroke="#333" stroke-width="2"/>
+<circle cx="48" cy="57" r="3" fill="#222"/><circle cx="72" cy="57" r="3" fill="#222"/>
+<path d="M37 42l20 7M81 42l-20 7" stroke="#222" stroke-width="3.5" stroke-linecap="round"/>
+<path d="M45 76q14-12 28 0" stroke="#222" stroke-width="3.5" fill="#8a1c2e" stroke-linecap="round"/>
+<path d="M92 36l4-8M98 44l9-4" stroke="#e0425a" stroke-width="3" stroke-linecap="round"/>
+</g></g>
+<g transform="translate(335,0)" class="st"><g class="bob">
+<rect x="-9" y="148" width="7" height="17" rx="3" fill="#3a6fd8"/><rect x="3" y="148" width="7" height="17" rx="3" fill="#3a6fd8"/>
+<rect x="-17" y="122" width="12" height="22" rx="5" fill="#ffb84d"/>
+<rect x="-12" y="124" width="24" height="28" rx="9" fill="#ff8fc0"/>
+<circle cx="0" cy="106" r="17" fill="#ffd9b8"/>
+<path d="M-18 104c0-20 36-20 36 0c-6-8-30-8-36 0z" fill="#2b2b3a"/>
+<circle cx="-6" cy="108" r="2.3" fill="#222"/><circle cx="6" cy="108" r="2.3" fill="#222"/>
+<circle cx="-11" cy="113" r="3" fill="#ff9ab5" opacity=".7"/><circle cx="11" cy="113" r="3" fill="#ff9ab5" opacity=".7"/>
+<path d="M-6 114q6 7 12 0" stroke="#222" stroke-width="2" fill="none" stroke-linecap="round"/>
+</g></g></svg>`;
+document.getElementById('s0').innerHTML='<div class="stage">'+stage('')+'</div>';
+document.getElementById('gs').innerHTML=stage('');
+
+// Navigasi halaman
+const pg=[...document.querySelectorAll('.pg')];let p=0;
+function go(n){p=Math.max(0,Math.min(3,n));pg.forEach((e,i)=>e.classList.toggle('on',i==p));
+pn.textContent=(p+1)+'/4';pv.style.visibility=p?'visible':'hidden';nt.style.visibility=p<3?'visible':'hidden';
+if(p==3&&!started)start();scrollTo(0,0)}
+pv.onclick=()=>go(p-1);nt.onclick=()=>go(p+1);
+
+// Soal: [soal, benar, [salah], pembahasan]
+const Q=[
+["Nilai dari P(5,2) adalah …","20",["10","25","120"],"P(5,2) = 5!/3! = 5×4 = 20"],
+["Banyak cara 3 orang berbaris dalam satu barisan adalah …","6",["3","9","12"],"3! = 3×2×1 = 6"],
+["Nilai dari P(6,3) adalah …","120",["20","216","720"],"P(6,3) = 6×5×4 = 120"],
+["Nilai dari 6!/4! adalah …","30",["12","15","2"],"6!/4! = 6×5 = 30"],
+["Banyak susunan 4 huruf berbeda pada kata \"KAMU\" adalah …","24",["16","12","4"],"4! = 24"],
+["Dari 8 siswa dipilih ketua, sekretaris, dan bendahara. Banyak susunan pengurus yang mungkin adalah …","336",["56","512","24"],"P(8,3) = 8×7×6 = 336"],
+["Banyak susunan huruf pada kata \"BUKU\" adalah …","12",["24","6","8"],"Huruf U ada 2: 4!/2! = 12"],
+["Dari angka 1,2,3,4,5 dibuat bilangan 3 digit dengan angka berbeda. Banyaknya bilangan adalah …","60",["125","10","120"],"P(5,3) = 5×4×3 = 60"],
+["Banyak cara 5 orang duduk mengelilingi meja bundar adalah …","24",["120","12","60"],"Siklis: (5−1)! = 24"],
+["Dari angka 1,2,3,4,5 dibuat bilangan genap 3 digit dengan angka berbeda. Banyaknya adalah …","24",["30","36","12"],"Satuan 2 pilihan (2 atau 4), ratusan 4 pilihan, puluhan 3 pilihan: 2×4×3 = 24"],
+["Banyak susunan huruf pada kata \"MATEMATIKA\" adalah …","151.200",["302.400","604.800","1.814.400"],"M=2, A=3, T=2: 10!/(2!×3!×2!) = 3.628.800/24 = 151.200"],
+["5 pria dan 3 wanita berbaris. Jika ketiga wanita harus selalu berdampingan, banyak cara berbaris adalah …","4.320",["720","5.040","8.640"],"Wanita dianggap 1 kelompok: 6! × 3! = 720 × 6 = 4.320"],
+["Banyak susunan huruf pada kata \"SURABAYA\" adalah …","6.720",["40.320","13.440","1.680"],"Huruf A ada 3: 8!/3! = 40.320/6 = 6.720"],
+["6 orang duduk melingkar. Jika 2 orang tertentu harus berdampingan, banyak cara duduk adalah …","48",["24","120","240"],"Gabung jadi 5 unit: (5−1)! × 2! = 24 × 2 = 48"],
+["Dari angka 0,1,2,3,4,5,6 dibuat bilangan 4 digit dengan angka berbeda. Banyaknya bilangan adalah …","720",["840","600","360"],"Ribuan tidak boleh 0 (6 pilihan), lalu 6, 5, 4 pilihan: 6×6×5×4 = 720"]
+];
+const LV=i=>i<5?"⭐ Mudah":i<10?"⭐⭐ Sedang":"⭐⭐⭐ Sulit";
+const POS=[0,70,140,212];
+let i=0,w=0,sc=0,started=false,lock=false;
+const sh=a=>a.map(x=>[Math.random(),x]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);
+function start(){started=true;i=0;w=0;sc=0;render()}
+function upd(){hp.textContent='❤️'.repeat(3-w)+'🖤'.repeat(w);
+gs.querySelector('.tg').style.transform=`translateX(${POS[w]}px)`}
+function render(){lock=false;upd();gs.classList.remove('stop');
+hud.textContent=`Soal ${i+1}/15`;lv.textContent=LV(i);q.textContent=(i+1)+'. '+Q[i][0];
+fb.textContent='Ayo, pilih jawabanmu!';nx.style.display='none';
+opts.innerHTML='';sh([Q[i][1],...Q[i][2]]).forEach(t=>{const b=document.createElement('button');b.textContent=t;b.onclick=()=>ans(b,t);opts.appendChild(b)})}
+function ans(b,t){if(lock)return;lock=true;const ok=t===Q[i][1];
+[...opts.children].forEach(x=>{if(x.textContent===Q[i][1])x.classList.add('ok')});
+if(ok){sc++;fb.innerHTML='🎉 <b>Benar!</b> '+Q[i][3]}
+else{b.classList.add('no');w++;upd();fb.innerHTML='😱 <b>Salah!</b> Guru makin dekat! '+Q[i][3]}
+if(w>=3){setTimeout(()=>end(false),1800);return}
+if(i==14){setTimeout(()=>end(true),1500);return}
+nx.style.display='';nx.onclick=()=>{i++;render()}}
+function end(win){gs.classList.add('stop');lock=true;opts.innerHTML='';nx.style.display='none';
+lv.textContent=win?'🏁 Kamu Berhasil Kabur!':'💀 GAME OVER';
+q.textContent=win?`Hebat! Kamu lolos dari guru dengan skor ${sc}/15 dan sisa nyawa ${3-w}.`:`Kamu tertangkap Guru Matematika di soal ${i+1}. Skor: ${sc}/15.`;
+fb.innerHTML=win?'Pelajari lagi materinya supaya makin jago permutasi! 🎓':'Jangan menyerah, pelajari materinya lalu coba lagi!';
+const b=document.createElement('button');b.className='alt';b.textContent='🔄 Main Lagi';b.onclick=start;opts.style.display='block';opts.appendChild(b);opts.style.textAlign='center'}
+const _r=render;render=function(){opts.style.display='';opts.style.textAlign='';_r()};
+go(0);
+</script>
+</body>
+</html>
